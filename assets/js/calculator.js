@@ -98,7 +98,7 @@
         + '\nMonthly visits: ' + Math.round(lastResult.visits)
         + '\nAvg sale value: ' + symbol + ' ' + Math.round(lastResult.avgSale)
         + '\nEstimated annual revenue left on the table: ' + symbol + ' ' + formatNumber(lastResult.annualGap);
-      waBtn.href = 'https://wa.me/97474089629?text=' + encodeURIComponent(waText);
+      waBtn.href = 'https://wa.me/97466496866?text=' + encodeURIComponent(waText);
       waBtn.style.display = 'inline-flex';
     }
   }
