@@ -1,0 +1,15 @@
+.git
+.gitignore
+.vscode
+data
+node_modules
+*.log
+.env
+.env.*
+!.env.example
+preview-*.png
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.DS_Store
+Thumbs.db

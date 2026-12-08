@@ -11,4 +11,7 @@
 /package.json     /   404!
 /README.md        /   404!
 /.env.example     /   404!
+/Dockerfile       /   404!
+/.dockerignore    /   404!
+/DEPLOY.md        /   404!
 /data/*           /   404!
