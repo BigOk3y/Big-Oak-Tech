@@ -1,0 +1,10 @@
+{
+  "name": "big-oak-technologies",
+  "private": true,
+  "version": "1.1.0",
+  "description": "Big Oak Technologies — Growth Audit MVP for Qatar SMBs. Static site plus a zero-dependency Bun server.",
+  "scripts": {
+    "dev": "bun run server.ts",
+    "start": "bun run server.ts"
+  }
+}

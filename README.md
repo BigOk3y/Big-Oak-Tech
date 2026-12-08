@@ -272,3 +272,95 @@ screenshot, save a 1440px-wide WebP under the same file name.
 - **Process photo**: the page now serves the 94 KB WebP, and the JPEG
   fallback was re-saved at 900px (2.8 MB → 170 KB).
 - **Loading screen** shortened from about 3.5s to about 1.5s on first visit.
+
+---
+
+## Growth Audit MVP (December 2026)
+
+The site now has a working product behind it, not only a brochure. A visitor
+can scan a live website, get a scored report with the leaks ranked by revenue
+impact in QAR, and the enquiry is stored in a pipeline you can work.
+
+### Run it
+
+```bash
+ADMIN_TOKEN=$(openssl rand -hex 16) bun run server.ts   # http://127.0.0.1:8787
+```
+
+The server refuses to start without a private `ADMIN_TOKEN` of at least 12
+characters, so the dashboard can never be left on a known password. No install
+step and no dependencies: the server uses Bun's built-in HTTP, SQLite and
+crypto. The static pages still work on any plain host; the APIs and the
+dashboard need the server.
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `PORT` | `8787` | HTTP port |
+| `HOST` | `127.0.0.1` | Bind address; use `0.0.0.0` only inside a container |
+| `ADMIN_TOKEN` | none, required | Password for `/dashboard.html`; 12 characters or more |
+| `WA_NUMBER` | `97466496866` | WhatsApp number used for handoffs |
+| `DATA_DIR` | `./data` | Where `oak.sqlite` lives |
+
+### New files
+
+```
+server.ts               HTTP server, APIs, static hosting
+audit.ts                20-check audit engine + revenue model
+db.ts                   SQLite schema and queries (leads, audits, events)
+audit.html              customer-facing audit page
+report.html             printable shareable report (report.html?r=slug)
+dashboard.html          internal pipeline (token gated)
+assets/js/audit.js      scan form and results renderer
+assets/js/report.js     report renderer
+assets/js/dashboard.js  pipeline UI
+assets/css/audit.css    audit + dashboard styles
+assets/css/report.css   print stylesheet (A4)
+```
+
+### API
+
+| Method | Path | Notes |
+|---|---|---|
+| POST | `/api/audit` | `{url, vertical, phone?, name?, business?, consent?, visits?, avgSale?}` → score, checks, revenue, `slug`, WhatsApp link. Rate-limited to 12/hour per IP. |
+| GET | `/api/report/:slug` | The saved audit, for the shareable report link. |
+| POST | `/api/lead` | `{name, phone, email?, service?, message?, page?, consent?}`. Repeat phone numbers update the existing lead. |
+| POST | `/api/event` | Funnel events (`audit_run`, `whatsapp_click`, `audit_view`). |
+| GET | `/api/admin/summary` | Token in `x-admin-token`. KPIs and weakest scans. |
+| GET | `/api/admin/leads` | Token in `x-admin-token`. Full pipeline. |
+| POST | `/api/admin/leads/:id` | `{stage}` — `new`, `contacted`, `audit_sent`, `proposal`, `won`, `lost`. |
+
+### What the audit measures
+
+Five groups, 20 checks, 100 points: conversion paths (25), speed (25), search
+readiness (20), mobile (15), trust (15). Everything is measured from one HTTP
+request — response time, HTML weight, script count, compression, viewport,
+`srcset`, `wa.me`/`tel:` links, forms, H1, HTTPS, JSON-LD, `og:image`, title and
+meta description length, canonical and language. It also fingerprints the
+stack (WordPress, Shopify, Wix, Next.js…) and the pixels present (Meta, Google,
+Snap, TikTok), which is what makes the first sales call specific.
+
+The revenue estimate is deliberately conservative and shown with its
+assumptions: baseline 1.8% conversion, 4.5% achievable, scaled by the distance
+between the score and 100. It is a model to argue with, not a promise.
+
+### Consent
+
+Every stored enquiry carries `consent_at`, `consent_text` and a hashed IP.
+Qatar's PDPPL (Law 13/2016) requires prior, explicit consent for direct
+marketing and does not recognise implied consent, so marketing messages need
+the opt-in on the audit form. A reply to an enquiry is a response, not marketing.
+
+### Deploying
+
+The server is a single Bun process with a SQLite file on disk. That means a
+VPS or a container, not a static-only CDN. If you host the marketing pages
+statically, keep the APIs on a subdomain and point the fetch calls there.
+
+### Known limits
+
+- The audit reads HTML and headers only. It does not run JavaScript, so
+  client-rendered sites can look thinner than they are.
+- Scores are comparative, not an official standard. A score is not a guarantee
+  of revenue.
+- No payment collection yet. Invoicing is manual; add QPay, Sadad or SkipCash
+  when subscriptions start (Stripe does not operate in Qatar).

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pipeline | Big Oak Technologies</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/audit.css">
+<link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body class="dash-body">
+
+<div class="dash-shell">
+  <div class="dash-head">
+    <div class="dash-brand">
+      <img src="assets/img/logo-white.svg" alt="Big Oak Technologies">
+      <span>Revenue pipeline</span>
+    </div>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <a href="audit.html" class="btn btn-dark btn-sm">Open audit tool</a>
+      <button class="btn btn-line on-ink btn-sm" id="refreshBtn" type="button">Refresh</button>
+    </div>
+  </div>
+
+  <div class="dash-gate" id="gate">
+    <h1>Sign in</h1>
+    <p>Enter the admin token to see the pipeline. Set <code>ADMIN_TOKEN</code> when you start the server; the local demo default is <code>oak-demo</code>.</p>
+    <input type="password" id="tokenInput" placeholder="Admin token" autocomplete="current-password">
+    <button class="btn btn-primary" id="gateBtn" type="button">Open pipeline</button>
+    <p class="dash-note" id="gateError" style="color:#E2A08C"></p>
+  </div>
+
+  <div id="app" hidden>
+    <div class="dash-kpis" id="kpis"></div>
+
+    <div class="dash-section">
+      <h2>Latest enquiries</h2>
+      <table class="dash-table" id="leadTable">
+        <thead>
+          <tr><th>When</th><th>Name</th><th>Business</th><th>Phone</th><th>Service</th><th>Score</th><th>Annual gap</th><th>Stage</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="dash-empty" id="leadEmpty" hidden>No enquiries yet. Run an audit from the audit page to create one.</div>
+      <p class="dash-note">Stages drive the follow-up: new → contacted → audit sent → proposal → won or lost. Every row carries a timestamped consent record when the visitor opted in, which is what PDPPL requires before any marketing message.</p>
+    </div>
+
+    <div class="dash-section">
+      <h2>Weakest sites scanned</h2>
+      <table class="dash-table" id="auditTable">
+        <thead><tr><th>When</th><th>Site</th><th>Score</th><th>Report</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/dashboard.js"></script>
+</body>
+</html>

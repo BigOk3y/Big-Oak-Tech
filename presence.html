@@ -5,8 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Oak Presence | Done-for-You Content for Your Brand</title>
 <meta name="description" content="Oak Presence is a done-for-you content service from Big Oak Technologies: videos, graphics, ebooks and UGC produced for you, so your brand shows up on every platform, every week.">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://www.bigoaktechnologies.com/presence.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://www.bigoaktechnologies.com/presence.html#service",
+      "name": "Oak Presence",
+      "serviceType": "Done-for-you content production",
+      "description": "Videos, graphics, ebooks and UGC produced for you, so your brand shows up on every platform, every week.",
+      "url": "https://www.bigoaktechnologies.com/presence.html",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://www.bigoaktechnologies.com/#organization",
+        "name": "Big Oak Technologies",
+        "sameAs": [
+          "https://www.instagram.com/bigoaktechnologies/",
+          "https://www.linkedin.com/company/big-oak-technologies/"
+        ]
+      },
+      "areaServed": { "@type": "Country", "name": "Qatar" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.bigoaktechnologies.com/index.html" },
+        { "@type": "ListItem", "position": 2, "name": "Oak Presence", "item": "https://www.bigoaktechnologies.com/presence.html" }
+      ]
+    }
+  ]
+}
+</script>
 
 <!-- Open Graph / social preview -->
 <meta property="og:type" content="website">
@@ -33,10 +65,11 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/img/icons/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#231C18">
+<meta name="theme-color" content="#000000">
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bricolage-grotesque-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/theme.css">
 </head>
 <body>
 
@@ -49,7 +82,7 @@
     <a href="academy.html">Oak Academy</a>
     <a href="portfolio.html">Portfolio</a>
     <a href="blog/index.html">Blog</a>
-    <a href="calculator.html">Free Calculator</a>
+    <a href="audit.html">Free Audit</a>
   </div>
   <a href="https://wa.me/97466496866?text=Hi%20Big%20Oak%20Technologies%2C%20I%27d%20like%20to%20book%20a%20free%20call." target="_blank" rel="noopener" class="btn-call floating-nav-cta"><span class="btn-call-dot"></span>Book a free call</a>
   <button class="floating-nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="floatingNavLinks">
@@ -67,7 +100,7 @@
       <a href="academy.html">Oak Academy</a>
       <a href="portfolio.html">Portfolio</a>
       <a href="blog/index.html">Blog</a>
-      <a href="calculator.html">Free Calculator</a>
+      <a href="audit.html">Free Audit</a>
     </div>
     <div class="top-nav-cta">
       <a href="https://wa.me/97466496866?text=Hi%20Big%20Oak%20Technologies%2C%20I%27d%20like%20to%20book%20a%20free%20call." target="_blank" rel="noopener" class="btn-call top-nav-call"><span class="btn-call-dot"></span>Book a free call</a>
@@ -85,7 +118,7 @@
     <a href="academy.html">Oak Academy</a>
     <a href="portfolio.html">Portfolio</a>
     <a href="blog/index.html">Blog</a>
-    <a href="calculator.html">Free Website</a>
+    <a href="audit.html">Free Audit</a>
   </div>
   <div class="wrap hero-wrap">
     <div>
@@ -106,15 +139,15 @@
       <div class="oak-ring-wrap">
         <div class="oak-ring-glow"></div>
         <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Oak Presence ring mark">
-          <circle cx="150" cy="150" r="138" fill="none" stroke="rgba(227,199,155,0.22)" stroke-width="1"/>
-          <g class="oak-ring-slow"><circle cx="150" cy="150" r="138" fill="none" stroke="#9E5A43" stroke-width="1" stroke-dasharray="1 8" opacity="0.6"/></g>
-          <circle cx="146" cy="153" r="112" fill="none" stroke="#E3C79B" stroke-width="1" opacity="0.55"/>
-          <circle cx="152" cy="148" r="84" fill="none" stroke="rgba(227,199,155,0.6)" stroke-width="1.2"/>
-          <circle cx="150" cy="150" r="56" fill="none" stroke="#E3C79B" stroke-width="1" opacity="0.7"/>
-          <circle cx="150" cy="150" r="30" fill="rgba(227,199,155,0.1)" stroke="#E3C79B" stroke-width="1.4"/>
-          <path d="M150 150 L150 96" stroke="#E3C79B" stroke-width="1.4" stroke-linecap="round"/>
-          <path d="M150 150 L184 168" stroke="#E3C79B" stroke-width="1.4" stroke-linecap="round"/>
-          <circle cx="150" cy="150" r="4" fill="#E3C79B"/>
+          <circle cx="150" cy="150" r="138" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+          <g class="oak-ring-slow"><circle cx="150" cy="150" r="138" fill="none" stroke="#ffffff" stroke-width="1" stroke-dasharray="1 8" opacity="0.6"/></g>
+          <circle cx="146" cy="153" r="112" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.55"/>
+          <circle cx="152" cy="148" r="84" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"/>
+          <circle cx="150" cy="150" r="56" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.7"/>
+          <circle cx="150" cy="150" r="30" fill="rgba(255,255,255,0.1)" stroke="#ffffff" stroke-width="1.4"/>
+          <path d="M150 150 L150 96" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M150 150 L184 168" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="150" cy="150" r="4" fill="#ffffff"/>
         </svg>
       </div>
   </div>
@@ -209,7 +242,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <div class="footer-brand"><img src="assets/img/logo-black.svg" alt="Big Oak Technologies"></div>
+        <div class="footer-brand"><img src="assets/img/logo-white.svg" alt="Big Oak Technologies"></div>
         <p style="font-size:14px; max-width:280px;">Websites, SEO, AI marketing, and automatic follow-up that help businesses get more leads, more sales, and grow faster.</p>
       </div>
       <div>
@@ -236,6 +269,8 @@
           <li><a href="tel:+97466496866">+974 6649 6866</a></li>
           <li><a href="https://wa.me/97466496866" target="_blank" rel="noopener">WhatsApp</a></li>
           <li><a href="mailto:hello@bigoaktechnologies.com">hello@bigoaktechnologies.com</a></li>
+          <li><a href="https://www.instagram.com/bigoaktechnologies/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/company/big-oak-technologies/" target="_blank" rel="noopener">LinkedIn</a></li>
         </ul>
       </div>
     </div>
@@ -250,6 +285,7 @@
   <svg viewBox="0 0 24 24"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4a8.94 8.94 0 0 0-7.75 13.4L3 21l3.72-1.24a8.9 8.9 0 0 0 4.31 1.1h.01a8.94 8.94 0 0 0 6.56-15.54zM12.05 19.4a7.4 7.4 0 0 1-3.78-1.04l-.27-.16-2.24.75.75-2.18-.17-.28a7.44 7.44 0 1 1 13.8-3.9 7.43 7.43 0 0 1-8.09 6.81zm4.08-5.56c-.22-.11-1.31-.65-1.51-.72-.2-.07-.35-.11-.5.11-.15.22-.57.72-.7.87-.13.15-.26.16-.48.05a6.1 6.1 0 0 1-1.79-1.1 6.7 6.7 0 0 1-1.24-1.54c-.13-.22 0-.34.1-.45.1-.1.22-.26.33-.39.11-.13.15-.22.22-.37.07-.15.04-.28-.02-.39-.06-.11-.5-1.2-.68-1.65-.18-.43-.36-.37-.5-.38h-.43c-.15 0-.39.06-.6.28-.2.22-.79.77-.79 1.87s.81 2.17.92 2.32c.11.15 1.6 2.44 3.87 3.42a13 13 0 0 0 1.29.48c.54.17 1.03.15 1.42.09.43-.06 1.31-.54 1.5-1.06.18-.52.18-.96.13-1.06-.06-.1-.2-.16-.42-.27z"/></svg>
 </a>
 
+<script src="assets/js/i18n.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>

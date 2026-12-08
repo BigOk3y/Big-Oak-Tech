@@ -90,6 +90,28 @@ document.addEventListener('DOMContentLoaded', function () {
 
       var waLink = 'https://wa.me/97466496866?text=' + encodeURIComponent(text);
 
+      // Store the enquiry before handing off to WhatsApp, so a lead is never
+      // lost when someone closes the tab instead of pressing send. If the
+      // page is hosted statically the request fails silently and the
+      // WhatsApp handoff still works exactly as before.
+      try {
+        fetch('/api/lead', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          keepalive: true,
+          body: JSON.stringify({
+            name: name.trim(),
+            phone: phone.trim(),
+            service: service,
+            message: msg.trim(),
+            page: location.pathname,
+            source: 'site-form',
+            consent: true,
+            consentText: 'Submitted an enquiry through the website form; contact about this enquiry only.'
+          })
+        }).catch(function () {});
+      } catch (err) { /* no server: WhatsApp is the fallback */ }
+
       if (status) status.style.display = 'block';
       window.open(waLink, '_blank');
     });

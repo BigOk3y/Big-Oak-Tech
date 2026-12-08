@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /data/
+Disallow: /dashboard.html
 
 Sitemap: https://www.bigoaktechnologies.com/sitemap.xml
