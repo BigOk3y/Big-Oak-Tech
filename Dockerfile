@@ -19,12 +19,16 @@ ENV HOST=0.0.0.0 \
     PORT=8787 \
     DATA_DIR=/data
 
-COPY . .
+# --chown sets ownership as the files land in the layer. A separate
+# `chown -R /app` would rewrite every file into a second layer holding a full
+# copy of the site, so the image would carry it twice.
+COPY --chown=bun:bun . .
 
-# The process runs unprivileged. /data is created and handed to that user
-# before it is declared a volume, so a fresh named volume inherits the
-# ownership and SQLite can write to it.
-RUN mkdir -p /data && chown -R bun:bun /data /app
+# The process runs unprivileged, and the site itself is never written to at
+# runtime, so /data is the only path that needs to be writable. It is created
+# and handed to that user before it is declared a volume, so a fresh named
+# volume inherits the ownership and SQLite can create its database there.
+RUN mkdir -p /data && chown bun:bun /data
 
 VOLUME ["/data"]
 USER bun
