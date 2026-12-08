@@ -1,0 +1,4 @@
+# Dockerfile parsing is line-ending sensitive: keep it LF on every platform,
+# including Windows checkouts with core.autocrlf=true.
+Dockerfile text eol=lf
+.dockerignore text eol=lf
