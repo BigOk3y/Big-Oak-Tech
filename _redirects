@@ -1,0 +1,11 @@
+# The Bun server and its source live in this repo but are not part of the
+# static site. Netlify serves every file in the publish folder, so these are
+# answered with a 404 instead of being downloadable.
+
+/server.ts      /   404
+/audit.ts       /   404
+/db.ts          /   404
+/package.json   /   404
+/README.md      /   404
+/.env.example   /   404
+/data/*         /   404
